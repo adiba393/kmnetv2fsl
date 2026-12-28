@@ -1,0 +1,17 @@
+dataset,configuration,backbone,test_accuracy_percent,rounds_executed
+PCamV1,FL,MobileNetV2,92,37
+PCamV1,FL,DenseNet121,96,39
+PCamV1,FL,VGG19,96,41
+PCamV1,FL + SL,MobileNetV2,91,13
+IDC,FL,MobileNetV2,89,18
+IDC,FL,DenseNet121,90,35
+IDC,FL,VGG19,90,28
+IDC,FL + SL,MobileNetV2,88,12
+Chaoyang,FL,MobileNetV2,83,113
+Chaoyang,FL,DenseNet121,84,85
+Chaoyang,FL,VGG19,83,57
+Chaoyang,FL + SL,MobileNetV2,84,23
+PH-Neg,FL,MobileNetV2,93,19
+PH-Neg,FL,DenseNet121,98,28
+PH-Neg,FL,VGG19,93,23
+PH-Neg,FL + SL,MobileNetV2,92,9

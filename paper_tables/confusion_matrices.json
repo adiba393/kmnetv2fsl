@@ -1,0 +1,156 @@
+{
+ "note": "Rows: true class, columns: predicted class, in the order of 'classes'. One run per model, the one with the median test accuracy (Table VII).",
+ "PCamV1": {
+  "classes": [
+   "NM",
+   "PM"
+  ],
+  "KMNetV2-FSL": [
+   [
+    31869,
+    904
+   ],
+   [
+    3167,
+    29597
+   ]
+  ],
+  "Centralised": [
+   [
+    31814,
+    959
+   ],
+   [
+    5792,
+    26972
+   ]
+  ]
+ },
+ "IDC": {
+  "classes": [
+   "Non-IDC",
+   "IDC"
+  ],
+  "KMNetV2-FSL": [
+   [
+    39239,
+    2496
+   ],
+   [
+    2897,
+    13648
+   ]
+  ],
+  "Centralised": [
+   [
+    38550,
+    3185
+   ],
+   [
+    2349,
+    14196
+   ]
+  ]
+ },
+ "Chaoyang": {
+  "classes": [
+   "N",
+   "SL",
+   "AC",
+   "AD"
+  ],
+  "KMNetV2-FSL": [
+   [
+    628,
+    37,
+    24,
+    16
+   ],
+   [
+    123,
+    164,
+    8,
+    26
+   ],
+   [
+    12,
+    9,
+    818,
+    1
+   ],
+   [
+    14,
+    40,
+    30,
+    189
+   ]
+  ],
+  "Centralised": [
+   [
+    604,
+    32,
+    58,
+    11
+   ],
+   [
+    173,
+    83,
+    33,
+    32
+   ],
+   [
+    19,
+    14,
+    803,
+    4
+   ],
+   [
+    37,
+    41,
+    38,
+    157
+   ]
+  ]
+ },
+ "PH-Neg": {
+  "classes": [
+   "ET",
+   "MF",
+   "PV"
+  ],
+  "KMNetV2-FSL": [
+   [
+    19,
+    0,
+    1
+   ],
+   [
+    0,
+    20,
+    0
+   ],
+   [
+    1,
+    0,
+    19
+   ]
+  ],
+  "Centralised": [
+   [
+    18,
+    0,
+    2
+   ],
+   [
+    0,
+    20,
+    0
+   ],
+   [
+    1,
+    0,
+    19
+   ]
+  ]
+ }
+}

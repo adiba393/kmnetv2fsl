@@ -1,0 +1,134 @@
+{
+ "id": "pcam__kan__sl-none__fedavg__a0.5-p42__s6",
+ "group": "more seeds",
+ "config": {
+  "ds": "pcam",
+  "head": "kan",
+  "sl": "none",
+  "algo": "fedavg",
+  "mu": null,
+  "scheme": "dirichlet",
+  "alpha": 0.5,
+  "part": 42,
+  "bn": 0.9
+ },
+ "seed": 6,
+ "source": null,
+ "pi": null,
+ "test_acc": 0.693,
+ "best_val_acc": 0.6696200219218122,
+ "rounds": 5,
+ "round_kept": 2,
+ "bytes_per_client_round": 19976704,
+ "parameters": 2497088,
+ "head_parameters": 239104,
+ "confusion": [
+  [
+   1921,
+   80
+  ],
+  [
+   1148,
+   851
+  ]
+ ],
+ "history": [
+  {
+   "round": 0,
+   "val_acc": 0.3866611862136159,
+   "test_acc": 0.49
+  },
+  {
+   "round": 1,
+   "val_acc": 0.5988612836438924,
+   "test_acc": 0.682,
+   "train_loss": 0.37968108002897555,
+   "train_acc": 0.8400639462214644,
+   "seconds": 44.9
+  },
+  {
+   "round": 2,
+   "val_acc": 0.6696200219218122,
+   "test_acc": 0.697,
+   "train_loss": 0.3054440645025342,
+   "train_acc": 0.8711204785172657,
+   "seconds": 38.3
+  },
+  {
+   "round": 3,
+   "val_acc": 0.567531360370235,
+   "test_acc": 0.634,
+   "train_loss": 0.2715115794393745,
+   "train_acc": 0.8792155429881107,
+   "seconds": 40.8
+  },
+  {
+   "round": 4,
+   "val_acc": 0.5976357934478139,
+   "test_acc": 0.628,
+   "train_loss": 0.27859191723688637,
+   "train_acc": 0.8888990712422197,
+   "seconds": 44.4
+  },
+  {
+   "round": 5,
+   "val_acc": 0.5957176348800389,
+   "test_acc": 0.626,
+   "train_loss": 0.25732856377037944,
+   "train_acc": 0.906168540318807,
+   "seconds": 37.8
+  },
+  {
+   "round": 6,
+   "val_acc": 0.5803190841554012,
+   "test_acc": 0.625,
+   "train_loss": 0.22847686853930754,
+   "train_acc": 0.8999572345005569,
+   "seconds": 37.6
+  }
+ ],
+ "clients": [
+  {
+   "train": 417,
+   "val": 46,
+   "per_class": [
+    395,
+    68
+   ]
+  },
+  {
+   "train": 310,
+   "val": 34,
+   "per_class": [
+    51,
+    293
+   ]
+  },
+  {
+   "train": 108,
+   "val": 12,
+   "per_class": [
+    16,
+    104
+   ]
+  },
+  {
+   "train": 66,
+   "val": 7,
+   "per_class": [
+    38,
+    35
+   ]
+  }
+ ],
+ "minutes": 4.31,
+ "software": {
+  "python": "3.11.18",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "devices": [
+   "CPU"
+  ],
+  "system": "Linux"
+ }
+}

@@ -1,0 +1,102 @@
+Small-scale controls: outcomes and analysis, written 25 December 2026, 19:03, while only runs of the reference (FedAvg, KAN head, no
+warm start) had finished.
+
+Unit: one training seed. Every arm is compared with the reference run of the same seed (same client allocation, order of the images,
+initial head). Mean difference over seeds with a 95% interval (t distribution, n - 1 degrees of freedom). No correction for the number
+of arms: exploratory. Every arm that finishes is reported.
+
+Outcomes
+1. Rounds executed until early stopping (patience 3 on the mean client validation accuracy), as in the paper.
+2. Test accuracy of the round that was kept.
+3. Speed, without the noise of the stopping rule: mean test accuracy over rounds 1 to 8 on CRC, 1 to 6 on PCam (fixed 1,000 test images).
+4. First round in which the test curve reaches 95% of the reference's mean accuracy (outcome 2, mean over the seeds of the reference).
+5. Payload of the target stage: rounds x clients x bytes per client and round.
+
+PCam: test slides are resampled (10,000 times) for an interval that reflects slides instead of patches.
+Arms with three seeds (client heterogeneity, parts of the head, dense head, momentum 0.999): mean and standard deviation or range;
+intervals from three seeds are too wide to say more.
+
+---------------------------------------------------------------------------------------------------------------------------
+Second batch, written 26 December 2026, 18:12, after the analysis of the first batch and before any run of the second.
+
+Unit, pairing, outcomes 1 to 5 and intervals as above. New comparisons:
+
+A. Ablation of the paper (Table X) with ten seeds per configuration, on both datasets: centralised (dense head, pooled clients'
+   images, evaluated after every three epochs with the validation images, the patience and the test curve of the federated runs),
+   FL (dense head), FL + SL (dense head; source: the dense model of the other dataset, same seed), FL + SL + KAN (exists).
+   Differences: FL + SL minus FL (what shared learning does with the dense head), FL + SL + KAN minus FL + SL (what the head does),
+   FL minus centralised (what federation does), FL + SL + KAN minus centralised (the main comparison of the paper).
+   On PCam also sensitivity for metastasis (share of tumour patches that are found) and specificity, over all seeds.
+B. Ten seeds for all transfer arms and for the MLP head without and with transfer; with transfer, KAN and MLP start from sources
+   with their own head. Replaces the intervals of the first batch.
+C. Heterogeneity: alpha 0.1, 1.0 and IID on PCam (five seeds), five instead of three seeds on CRC. The effect of the warm start is
+   given per level and averaged over all levels (pairs as units); no level is singled out.
+D. Informed source on PCam. FedProx (mu chosen as before, seed 0) and SCAFFOLD on PCam.
+E. A third dataset (K16, colorectal texture tiles in eight classes), if it can be downloaded: as source for PCam and CRC, and as
+   target of both.
+F. Membership inference (no training). Attack: threshold on the cross-entropy loss of an image under the final model. Members: the
+   training images of the clients. Non-members: images from the same source that were not used (PCam: 4,000 further patches of the
+   training slides; CRC: the test patches, which come from the same random split). Area under the ROC curve and the share of
+   members found at 1% false alarms; mean over seeds with a t interval. Models: reference, positional map, and, for the images of
+   the source dataset, the source model and the target model that was started from it.
+G. Variation of the number of rounds of the FL reference with the dense head (coefficient of variation over ten seeds), as a
+   yardstick for the single full-size runs of the paper.
+
+The queue is worked through in a fixed order (jobs2 in 3_small_study.py) until the morning of 27 December. A group that is not
+complete by then is reported with the seeds that it has. Nothing is left out because of its result.
+
+Change of 18:45. The authors' script, seen at 18:20, starts the spline coefficients at zero; the first batch had started them at
+random (standard deviation 0.05). Two runs with zeros (reference on CRC, seeds 0 and 1) were 3 to 6 points more accurate after the
+first round than their counterparts. A slower start of the reference would make the gain of a warm start look larger and the KAN
+head look worse than an MLP. All comparisons with a KAN head are therefore run again with zeros, and these runs are the ones that
+the paper reports; those of the first batch stay in the supplementary file. New arm: one Adam state that is handed from client to
+client, as in the authors' script, against a new state for every client and round.
+Seeds: ten for the ablation (FL and FL + SL with either head), five for all other arms, three to five for the heterogeneity. More
+seeds only if time allows, in the order of jobs2.
+
+Change of 20:15 (for the continuation in another session). Dropped: one Adam state for all clients, the third dataset as target, seeds
+beyond those named above (switch EXTRA in 3_small_study.py). Added before any run of it: clients that are hospitals instead of
+simulated ones, target PCam, five seeds, without and with shared learning (group "hospitals", function by_hospital). The slides of the
+training pool come from two hospitals; each hospital forms two clients of whole slides. Outcomes and intervals as above. The deadline
+for the queue is no longer the morning of 27 December but the end of the queue.
+
+---------------------------------------------------------------------------------------------------------------------------
+Note of 27 December 2026, written while the last runs (VGG19) were training and completed when they had finished.
+
+Runs. The queue was worked through in the fixed order. All groups are complete with the seeds named above: ten for the ablation with
+either head, five for centralised training, the output columns, the MLP head, the target-informed source, the hospitals, the
+optimisers and the third dataset, three for the other allocations and for the backbones. Unfinished runs that were cut off by a
+restart of the machine were started again from the beginning with the same seed; finished runs were never repeated.
+
+Added to the analysis after five seeds of the KAN arms were known (presentation; no comparison was dropped):
+1. Figure with the mean test curves of the four configurations and of centralised training (95% t intervals over the seeds).
+2. In the tables differences are printed as mean +- half-width of the 95% interval.
+3. Table of the parts of the head on CRC, seeds 0 to 2: dense, projection, projection + LN, MLP and KAN; the head with spline terms
+   only comes from the first batch, because its coefficients cannot start at zero.
+4. Sensitivity and specificity also for FL + KAN, and the gain on test slides with and without metastasis. They were added when the
+   gain in accuracy on PCam turned out to be large per patch and small per slide, to find out where it comes from.
+5. Averages over all heads and allocations use the seeds as units (mean over the pairs of a seed first), not the single pairs.
+6. The accuracy after the first round, which the paper reports as the head start, is not among the outcomes 1 to 5. It was chosen when
+   the first batch was analysed, before the second batch was planned. The paper says so and also gives outcome 3 for shared learning
+   with either head; outcomes 3 and 4 and the payload of all arms are in out/summary.txt and analysis/stats6.json.
+7. Membership inference (F): the attack on images of the source dataset under the target model was not run. The target model has other
+   classes, so it gives no loss for these images. The values of all other models are in out/extras/membership.json; the paper gives
+   those of the KMNetV2 models. With the dense head the mean area is 0.53 without and 0.53 (CRC) or 0.52 (PCam) with shared learning.
+
+Reported as planned, whatever the result: with the start from the other dataset no reliable saving of rounds; centralised training more
+accurate on CRC; no advantage of the KAN head over an MLP or the dense head; SCAFFOLD faster and more accurate than FedAvg on PCam.
+
+---------------------------------------------------------------------------------------------------------------------------
+Note of 27 December 2026, evening, when the paper was shortened. No run was added or repeated, and no result changed.
+
+8. The table of all controls moved to the supplementary document (Table S5). Fig. 4(b) of the paper now shows the differences of 15 arms
+   with their intervals; the others are given in the text, in Table S5, or in analysis/stats6.json. The curves of all configurations are
+   Supplementary Fig. S2.
+9. The number of runs that stopped after four rounds, the earliest that a patience of three allows, was counted afterwards, to find out
+   why so few rounds were saved on PCam. It was not planned. All counts are in analysis/stats6.json (at_minimum).
+10. Table S5 has a further row, "SL, map, seeds 0 to 4": KMNetV2-FSL over the five seeds that the arms with other output columns have,
+   so that the three ways of filling the output layer can be compared over the same seeds. It uses existing runs (pos5 in
+   analysis/stats6.json).
+11. The entry of 26 December, 18:45, mentions one Adam state that is handed from client to client. It refers to the version of the
+   authors' script that was seen on that day. The paper describes, and the script kmnetv2_fsl.py uses, a new state for every client and
+   round, as all runs of this study do.

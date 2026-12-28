@@ -1,0 +1,134 @@
+{
+ "id": "pcam__kan0__sl-none__fedavg__iid-p42__s0",
+ "group": "heterogeneity",
+ "config": {
+  "ds": "pcam",
+  "head": "kan0",
+  "sl": "none",
+  "algo": "fedavg",
+  "mu": null,
+  "scheme": "iid",
+  "alpha": 0.5,
+  "part": 42,
+  "bn": 0.9
+ },
+ "seed": 0,
+ "source": null,
+ "pi": null,
+ "test_acc": 0.666,
+ "best_val_acc": 0.68,
+ "rounds": 6,
+ "round_kept": 3,
+ "bytes_per_client_round": 19976704,
+ "parameters": 2497088,
+ "head_parameters": 239104,
+ "confusion": [
+  [
+   1957,
+   44
+  ],
+  [
+   1292,
+   707
+  ]
+ ],
+ "history": [
+  {
+   "round": 0,
+   "val_acc": 0.52,
+   "test_acc": 0.5
+  },
+  {
+   "round": 1,
+   "val_acc": 0.62,
+   "test_acc": 0.688,
+   "train_loss": 0.5604570802145948,
+   "train_acc": 0.7373046875,
+   "seconds": 51.5
+  },
+  {
+   "round": 2,
+   "val_acc": 0.67,
+   "test_acc": 0.695,
+   "train_loss": 0.47701926187922555,
+   "train_acc": 0.7848307291666666,
+   "seconds": 51.7
+  },
+  {
+   "round": 3,
+   "val_acc": 0.68,
+   "test_acc": 0.655,
+   "train_loss": 0.42793658856923383,
+   "train_acc": 0.8229166666666666,
+   "seconds": 53.2
+  },
+  {
+   "round": 4,
+   "val_acc": 0.65,
+   "test_acc": 0.654,
+   "train_loss": 0.37876032300603885,
+   "train_acc": 0.8499348958333334,
+   "seconds": 53.0
+  },
+  {
+   "round": 5,
+   "val_acc": 0.67,
+   "test_acc": 0.663,
+   "train_loss": 0.40905322518665344,
+   "train_acc": 0.8229166666666666,
+   "seconds": 52.5
+  },
+  {
+   "round": 6,
+   "val_acc": 0.63,
+   "test_acc": 0.641,
+   "train_loss": 0.3966104901046492,
+   "train_acc": 0.833984375,
+   "seconds": 53.9
+  }
+ ],
+ "clients": [
+  {
+   "train": 225,
+   "val": 25,
+   "per_class": [
+    125,
+    125
+   ]
+  },
+  {
+   "train": 225,
+   "val": 25,
+   "per_class": [
+    125,
+    125
+   ]
+  },
+  {
+   "train": 225,
+   "val": 25,
+   "per_class": [
+    125,
+    125
+   ]
+  },
+  {
+   "train": 225,
+   "val": 25,
+   "per_class": [
+    125,
+    125
+   ]
+  }
+ ],
+ "minutes": 5.58,
+ "software": {
+  "python": "3.11.18",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "devices": [
+   "CPU"
+  ],
+  "system": "Linux"
+ }
+}

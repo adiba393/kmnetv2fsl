@@ -1,11 +1,9 @@
-# Dependencies for kmnetv2_fsl.py  (Python 3.9-3.11)
-tensorflow>=2.10,<2.16   # Keras model + ImageDataGenerator (training)
-numpy>=1.23
-pandas>=1.5              # in-memory client shards via flow_from_dataframe
-scipy>=1.9               # t-distribution confidence intervals
-scikit-learn>=1.1        # classification report, ROC-AUC, confusion matrix
-matplotlib>=3.5          # confusion / ROC / learning-curve figures
-
-# On Apple Silicon, use `tensorflow-macos` (+ optional `tensorflow-metal`)
-# instead of `tensorflow`.
-# Before submission, pin exact versions: pip freeze > requirements.lock.txt
+# Dependencies of kmnetv2_fsl.py (Python 3.9 to 3.11)
+tensorflow>=2.10,<2.16   # model and ImageDataGenerator; Keras 3 (2.16 and later) will not do
+numpy>=1.23,<2
+pandas>=1.5,<3
+scipy>=1.9
+scikit-learn>=1.1
+matplotlib>=3.5
+pillow>=9
+# exact versions of the tests: requirements_tested.txt
